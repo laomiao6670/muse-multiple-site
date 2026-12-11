@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muse-multiple · Muse 多账号管理工作台</title>
+<meta name="description" content="面向 Windows 的 Muse 多账号桌面工作台，基于 Rust、Tauri 和 TypeScript 开发，支持独立浏览资料、账号切换和标签页管理。">
+<style>
+  :root{
+    --bg:#0b0e14; --panel:#121826; --panel2:#171f31; --line:#232d45;
+    --text:#e8ecf6; --muted:#9aa7c2; --accent:#6ea8fe; --accent2:#8b7bff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.7}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  header{position:sticky;top:0;background:rgba(11,14,20,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:10}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:700;font-size:20px;letter-spacing:.3px}
+  .logo span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .nav a.btn{border:1px solid var(--line);padding:8px 16px;border-radius:999px;color:var(--text);font-size:14px}
+  .nav a.btn:hover{border-color:var(--accent);text-decoration:none}
+  .hero{text-align:center;padding:88px 0 56px}
+  .hero h1{font-size:clamp(34px,6vw,56px);line-height:1.2;font-weight:800}
+  .hero h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);font-size:18px;max-width:720px;margin:22px auto 0}
+  .tags{margin-top:26px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .tag{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:5px 14px;border-radius:999px;font-size:13px}
+  .cta{margin-top:36px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .cta a{padding:13px 30px;border-radius:12px;font-weight:600;font-size:16px}
+  .cta .primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff}
+  .cta .primary:hover{text-decoration:none;opacity:.92}
+  .cta .ghost{border:1px solid var(--line);color:var(--text)}
+  .cta .ghost:hover{text-decoration:none;border-color:var(--accent)}
+  section{padding:56px 0}
+  h2{font-size:30px;text-align:center;margin-bottom:12px}
+  .sub{color:var(--muted);text-align:center;max-width:640px;margin:0 auto 40px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px}
+  .card h3{font-size:18px;margin-bottom:10px}
+  .card p{color:var(--muted);font-size:15px}
+  .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:22px}
+  @media(max-width:560px){.shots{grid-template-columns:1fr}}
+  figure{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  figure img{width:100%;display:block}
+  figcaption{padding:14px 20px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+  figcaption b{color:var(--text)}
+  .status{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:30px;max-width:820px;margin:0 auto}
+  .status p{color:var(--muted);font-size:15px}
+  .status p + p{margin-top:12px}
+  footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="logo">Muse<span>-multiple</span></div>
+    <a class="btn" href="https://github.com/jiajiayaofacai/Muse-multiple">GitHub 仓库</a>
+  </div>
+</header>
+
+<div class="wrap hero">
+  <h1>Muse 多账号<br><span class="grad">管理工作台</span></h1>
+  <p>面向 Windows 的 Muse（muse.ai）多账号桌面工作台。每个账号独立的持久化浏览资料，自由切换、互不干扰，标签页按账号分组管理。</p>
+  <div class="tags">
+    <span class="tag">Rust</span><span class="tag">Tauri</span><span class="tag">TypeScript</span><span class="tag">Windows</span>
+  </div>
+  <div class="cta">
+    <a class="primary" href="https://github.com/jiajiayaofacai/Muse-multiple">查看源码</a>
+    <a class="ghost" href="#features">功能一览</a>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <h2>为多账号而生</h2>
+    <p class="sub">不用再在多个浏览器窗口和无痕模式之间来回切换，一个工作台管好全部 Muse 账号。</p>
+    <div class="grid">
+      <div class="card">
+        <h3>独立浏览资料</h3>
+        <p>每账号一份独立持久化的浏览资料，登录状态互不串扰；添加账号时先命名，左侧折叠列表标注当前账号。</p>
+      </div>
+      <div class="card">
+        <h3>账号自由切换</h3>
+        <p>冷启动进入首页，仪表盘与控制台分离；点一下就切到另一个账号，工作现场原样保留。</p>
+      </div>
+      <div class="card">
+        <h3>标签页管理</h3>
+        <p>每个账号内自由新建、导航和关闭标签；新窗口与外链按所属账号的标签组处理，文档与 GitHub 走系统浏览器。</p>
+      </div>
+      <div class="card">
+        <h3>后台自动休眠</h3>
+        <p>默认 15 分钟后台自动休眠省资源，不清除登录资料；认证或未完成工作会得到保护。</p>
+      </div>
+      <div class="card">
+        <h3>会话恢复</h3>
+        <p>退出与系统托盘行为可设置；会话过期或服务端要求验证时，可在原账号页面正常重新登录。</p>
+      </div>
+      <div class="card">
+        <h3>原生桌面体验</h3>
+        <p>Rust + Tauri 构建的原生应用，体积小、启动快；前端由 TypeScript 驱动。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>程序界面</h2>
+    <p class="sub">截图来自工作台前端，使用演示账号与状态数据，不含真实 Muse 页面或登录信息。</p>
+    <div class="shots">
+      <figure>
+        <img src="https://raw.githubusercontent.com/jiajiayaofacai/Muse-multiple/main/docs/screenshots/home.png" alt="工作台首页" loading="lazy">
+        <figcaption><b>首页</b> · 冷启动入口，左侧账号列表</figcaption>
+      </figure>
+      <figure>
+        <img src="https://raw.githubusercontent.com/jiajiayaofacai/Muse-multiple/main/docs/screenshots/dashboard.png" alt="账号仪表盘" loading="lazy">
+        <figcaption><b>仪表盘</b> · 账号状态总览</figcaption>
+      </figure>
+      <figure>
+        <img src="https://raw.githubusercontent.com/jiajiayaofacai/Muse-multiple/main/docs/screenshots/account-workspace.png" alt="账号工作区" loading="lazy">
+        <figcaption><b>账号工作区</b> · 独立浏览资料与标签页</figcaption>
+      </figure>
+      <figure>
+        <img src="https://raw.githubusercontent.com/jiajiayaofacai/Muse-multiple/main/docs/screenshots/settings.png" alt="工作台设置" loading="lazy">
+        <figcaption><b>设置</b> · 休眠、托盘与退出行为</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>当前进度</h2>
+    <p class="sub">M1–M6 功能已实现，正在做发布前验收。</p>
+    <div class="status">
+      <p>前端、合成站点、Rust 全套测试 / Clippy / 格式检查、Release 构建与 MSI 生成均已通过审查与复测。</p>
+      <p>MSI 尚未实际安装启动；真实 Muse A/B 账号隔离、会话恢复及连接器服务仍待人工验收。源码与开发记录见 <a href="https://github.com/jiajiayaofacai/Muse-multiple">GitHub 仓库</a>。</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Muse-multiple · <a href="https://github.com/jiajiayaofacai/Muse-multiple">github.com/jiajiayaofacai/Muse-multiple</a></p>
+    <p style="margin-top:8px">本项目为独立第三方工作台，不代表 Muse 或 Meta 官方产品。</p>
+  </div>
+</footer>
+</body>
+</html>
