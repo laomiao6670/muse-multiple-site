@@ -133,10 +133,10 @@
 <section>
   <div class="wrap">
     <h2>当前进度</h2>
-    <p class="sub">M1–M6 功能已实现，Release 构建已完成并通过默认资料启动检查。</p>
+    <p class="sub">0.2.0 已合并进 main，仪表盘新增「刷新全部额度」。</p>
     <div class="status">
-      <p>最新 Release 构建（aa61601，约 13.4 MB）已记录 SHA-256 校验值，并以默认数据实际打开验证：窗口可见、响应正常，验证后已关闭。</p>
-      <p>本次验证未操作任何账号；真实 Muse A/B 账号隔离、登录与重启恢复仍待人工验收，正式下载尚未发布。源码与开发记录见 <a href="https://github.com/jiajiayaofacai/Muse-multiple">GitHub 仓库</a>。</p>
+      <p>2026-12-18，本地完成分支经 PR #7 合并进 main，产品版本更新为 0.2.0：账号组织与生命周期保护、任务历史与只读恢复、代理路由、创意工具等本地工作台功能一并进入主线；额度刷新改为用量面板优先、超时后走同源回退，重新登录后的过期回执会被丢弃。随后 PR #8 为仪表盘加入「刷新全部额度」按钮，只顺序刷新已打开且就绪的账号页面，不唤醒休眠或未打开的账号。</p>
+      <p>合并前验证：前端类型检查与 lint 通过，347 个 Vitest 测试、76 个合成站点测试、4 个连接器测试及 125 个 Rust 测试通过，生产构建与 Edge 界面回归 12/12 通过。正式 Release 与下载尚未发布，真实账号的额度结果仍取决于 Muse 页面响应、待人工验收。源码与开发记录见 <a href="https://github.com/jiajiayaofacai/Muse-multiple">GitHub 仓库</a>。</p>
     </div>
   </div>
 </section>
