@@ -133,8 +133,9 @@
 <section>
   <div class="wrap">
     <h2>当前进度</h2>
-    <p class="sub">0.7.0 已合并进 main，文档与截图已同步至 v0.7.0；v0.7.0 Windows 下载包已补齐（便携版、安装版、MSI 与校验清单）。</p>
+    <p class="sub">0.8.0 已合并进 main：性能与内存指标、Ctrl+K 命令面板、群聊打包导出与发布 CI；v0.8.0 Windows 下载包已发布（便携版、安装版、MSI 与校验清单）。</p>
     <div class="status">
+      <p>2026-12-31，feat/v080-perf-palette-and-release-ci 经 PR #18 合并进 main，版本更新为 0.8.0：新增 WebView2 内存指标与慢加载提示、Ctrl+K 命令面板、群聊打包导出与发布 CI，并修复 MSI 验证脚本、同步公开文档。随后 PR #19 合并进 main（main@6ba1f20），修复发布 CI 的 PowerShell $env:TAG 用法，并支持经 workflow_dispatch 发布已验证的 Release 产物。同日 v0.8.0 Release 发布，附 Windows x64 便携版、NSIS 安装版、MSI 安装包与 SHA256SUMS 校验清单共 4 个附件；最新可下载版为 v0.8.0。</p>
       <p>2026-12-30，docs/sync-v070-all-docs 经 PR #17 合并进 main（main@5eda547）：12 份项目文档与 4 张公开演示截图全部同步至 v0.7.0。同日 v0.7.0 Release 补齐 Windows x64 便携版、NSIS 安装版、MSI 安装包与 SHA256SUMS 校验清单，v0.5.0 Release 亦补发同规格附件；最新可下载版为 v0.7.0。feat/v080-perf-palette-and-release-ci 分支已推送（WebView2 内存指标、慢加载提示、Ctrl+K 命令面板、群聊打包导出与发布 CI），尚未合并进 main。</p>
       <p>2026-12-29，feat/v060-slim-rail-health-history 经 PR #16 合并进 main，版本更新为 0.7.0（整合 v0.6.0 P1 与 2.0 三栏桌面工作台 UI 重构）：68px App Dock + 256px/64px 独立账号与群聊栏 + 全高圆角悬浮主画布，浅色 D（Arc 柔雾悬浮）与深曜 B（Obsidian 分层暗色）双主题一键切换，Bento 首页、驾驶舱仪表盘与 Master-Detail 双栏布局；极简侧栏可收起为 64px 头像轨（圆形 SVG 额度环 + 五态健康点），仪表盘新增一键账号体检与代理测速诊断，群聊历史迁入 Rust 按群分片持久化（最多 2,000 条，支持搜索、成员筛选、Markdown 导出）。验证：Vitest 429 个、站点脚本 99 个、Rust 148 个、连接器 4 个与 Edge E2E 12 个测试通过，类型检查、lint 与生产构建通过。v0.7.0 Release 页已于 2026-12-29 发布，二进制附件已于 2026-12-30 补齐，当前可下载的最新版为 v0.7.0。</p>
       <p>2026-12-28，feat/v050-group-chat-2-hardening 经 PR #15 合并进 main，版本更新为 0.5.0：群聊 2.0 新增脱敏桌面通知与侧栏未读/提醒徽标（可在设置中开关）；群聊支持图片上传（最多 4 张 PNG/JPEG/WebP）与同源缩略图预览、保存灯箱，预览仅保存在内存；连接器 OAuth 嵌套弹窗链路加固并提供脱敏的弹窗拦截诊断；新增 6 小时会话保活检查，额度显示增加缓存去抖标注。此前 PR #14 同步项目文档至 v0.4.0 并新增 v0.5.0/v0.6.0 计划。验证：前端类型检查、lint 与构建通过，Vitest 415 个测试、站点脚本 99 个测试、Rust 146 个测试与 Edge E2E 12 个测试通过。v0.5.0 Release 尚未发布，当前可下载的最新版仍为 v0.4.0。</p>
